@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<title>ch9-2使用CSS製作多層級選單(2)</title>
+<meta charset="utf-8">
+
+<style>
+ul{
+    margin: 0;
+    padding: 0;
+    list-style-type: none; 
+}
+
+.menu {
+    font-family: '標楷體';
+    font-size: 20px;
+}
+
+.menu > li { /*子選擇器，只有第一層*/
+    float: left;
+}
+
+.menu li {
+    position: relative;
+    padding: 0px;
+
+    /* ★改進1：2px同色系實心框線、10%圓角 */
+    border: lightblue 2px solid;
+    border-radius: 10%;
+
+    min-width: 120px;
+}
+
+.menu ul {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    display:none; /*預設ul不顯示*/
+}
+
+.menu ul li> ul {/*定義上一層ul li與下一層ul的距離*/
+    z-index: 20;
+
+    /* ★改進2：第三層向右並向下移動30% */
+    top: 30%;
+    left: 100%;
+}
+
+.menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+
+    /* ★改進3：原本背景圖片改成第一層漸層 */
+    background-image: linear-gradient(to bottom, #b8e3f5, #6eb4d6);
+    background-size: cover;
+    color: #17445b;
+
+    /* ★改進4：按鈕增加圓角 */
+    border-radius: 10%;
+}
+
+/* ★改進5：第一層選單顏色 */
+.menu > li > a {
+    background-image: linear-gradient(to bottom, #b8e3f5, #6eb4d6);
+    color: #123e56;
+}
+
+/* ★改進6：第二層選單顏色 */
+.menu > li > ul > li > a {
+    background-image: linear-gradient(to bottom, #d9f2ed, #91d1c5);
+    color: #20594e;
+}
+
+/* ★改進7：第三層選單顏色 */
+.menu > li > ul > li > ul > li > a {
+    background-image: linear-gradient(to bottom, #e4def8, #b4a5e0);
+    color: #45386e;
+}
+
+/* ★改進8：第一層hover效果 */
+.menu > li > a:hover {
+    background-image: linear-gradient(to bottom, #8fc7e0, #5198bd);
+    color: white;
+}
+
+/* ★改進9：第二層hover效果 */
+.menu > li > ul > li > a:hover {
+    background-image: linear-gradient(to bottom, #9edbd0, #60b7a8);
+    color: #164b42;
+}
+
+/* ★改進10：第三層hover效果 */
+.menu > li > ul > li > ul > li > a:hover {
+    background-image: linear-gradient(to bottom, #b9ace9, #9380cf);
+    color: white;
+}
+
+.menu li:hover > ul {
+    display: block; /*移動到li，li下一層的ul才顯示*/
+}
+</style>
+</head>
+
+<body>
+
+<ul class="menu">
+
+    <li>
+        <a href="https://www.google.com/maps/search/?api=1&query=台北景點" target="_blank">台北景點</a>
+        <ul>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=台北101" target="_blank">台北101</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=迪化街" target="_blank">迪化街</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=士林夜市" target="_blank">士林夜市</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="https://www.google.com/maps/search/?api=1&query=澎湖景點" target="_blank">澎湖景點</a>
+        <ul>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=澎湖跨海大橋" target="_blank">跨海大橋</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=澎湖沙灘" target="_blank">沙灘</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=澎湖觀音亭" target="_blank">觀音亭</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="https://www.google.com/maps/search/?api=1&query=台南景點" target="_blank">台南景點</a>
+        <ul>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=台南赤崁樓" target="_blank">赤崁樓</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=台南孔廟" target="_blank">台南孔廟</a></li>
+
+            <li>
+                <a href="https://www.google.com/maps/search/?api=1&query=台南小吃" target="_blank">台南小吃>></a>
+                <ul>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=台南八寶冰" target="_blank">八寶冰</a></li>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=台南蚵仔煎" target="_blank">蚵仔煎</a></li>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=台南米糕" target="_blank">米糕</a></li>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=台南牛肉湯" target="_blank">牛肉湯</a></li>
+                    <li><a href="https://www.google.com/maps/search/?api=1&query=台南肉燥飯" target="_blank">肉燥飯</a></li>
+                </ul>
+            </li>
+
+        </ul>
+    </li>
+
+</ul>
+
+</body>
+</html>
